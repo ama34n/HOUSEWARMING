@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f0e4">
+  <title>RAHMA | Housewarming Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #f7f0e4;
+      --paper: #fffaf1;
+      --green: #284b3c;
+      --gold: #b58a45;
+      --ink: #26352d;
+      --muted: #6f756d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; padding: 28px 16px;
+      display: grid; place-items: center;
+      background: radial-gradient(circle at top, #fffaf1, var(--cream) 65%, #eadcc5);
+      color: var(--ink); font-family: Georgia, "Times New Roman", serif;
+    }
+    .invite {
+      width: min(100%, 650px); position: relative; overflow: hidden;
+      background: var(--paper); border: 1px solid #d9c49b;
+      outline: 7px solid rgba(181,138,69,.12);
+      padding: clamp(28px, 7vw, 58px) clamp(22px, 7vw, 58px);
+      text-align: center; box-shadow: 0 22px 70px rgba(65,48,24,.13);
+    }
+    .invite::before, .invite::after {
+      content: "✦"; position: absolute; color: var(--gold); font-size: 26px;
+    }
+    .invite::before { top: 17px; left: 20px; }
+    .invite::after { bottom: 17px; right: 20px; }
+    .ornament { color: var(--gold); font-size: 25px; letter-spacing: 9px; }
+    .eyebrow { margin: 15px 0 8px; color: var(--green); font: 600 11px/1.5 Arial,sans-serif; letter-spacing: 4px; text-transform: uppercase; }
+    h1 { margin: 0; color: var(--green); font-family: "Great Vibes", cursive; font-size: clamp(68px, 15vw, 104px); font-weight: 400; line-height: 1.15; text-shadow: 1px 2px 0 rgba(181,138,69,.18); }
+    .subtitle { margin: 13px 0 24px; color: var(--gold); font-size: 18px; font-style: italic; }
+    .rule { width: 74px; height: 1px; margin: 24px auto; background: var(--gold); }
+    .message { max-width: 440px; margin: 0 auto; color: #59645b; font-size: 17px; line-height: 1.8; }
+    .family { margin: 22px 0 8px; color: var(--green); font-size: 27px; }
+    .details { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 30px 0 22px; }
+    .detail { padding: 17px 10px; background: #f5eddf; border: 1px solid #e5d6b9; }
+    .detail span { display: block; color: var(--gold); font: 700 10px Arial,sans-serif; letter-spacing: 2px; text-transform: uppercase; }
+    .detail strong { display: block; margin-top: 9px; color: var(--green); font-size: 18px; font-weight: 500; }
+    .address { margin: 20px auto 25px; color: #59645b; font-size: 15px; line-height: 1.7; white-space: pre-line; }
+    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 11px; margin-top: 25px; }
+    .btn { display: inline-block; padding: 13px 20px; border: 1px solid var(--green); background: var(--green); color: white; text-decoration: none; font: 600 12px Arial,sans-serif; letter-spacing: .5px; cursor: pointer; }
+    .btn.secondary { background: transparent; color: var(--green); }
+    .footer { margin-top: 28px; color: var(--muted); font: 11px Arial,sans-serif; letter-spacing: 1.5px; text-transform: uppercase; }
+    @media (max-width: 420px) { .details { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main class="invite">
+    <div class="ornament">❧ ✧ ❧</div>
+    <p class="eyebrow">With grateful hearts, welcome to</p>
+    <h1 id="houseName">RAHMA</h1>
+    <p class="subtitle">A Housewarming Celebration</p>
+    <div class="rule"></div>
+    <p class="message">
+      With the blessings of the Almighty and the love of our family and friends,
+      we warmly invite you to celebrate the beginning of a beautiful new chapter
+      in our new home.
+    </p>
+    <div class="family" id="familyName">Your Family Name</div>
+    <p class="message">Your presence will make our special day even more memorable.</p>
+    <div class="details">
+      <div class="detail"><span>Date</span><strong id="eventDate">Add event date</strong></div>
+      <div class="detail"><span>Time</span><strong id="eventTime">Add event time</strong></div>
+    </div>
+    <div class="rule"></div>
+    <p class="eyebrow">Venue</p>
+    <p class="address" id="eventAddress">Add your complete house address here</p>
+    <div class="actions">
+      <a class="btn" id="mapButton" href="#" target="_blank" rel="noopener">Get Directions</a>
+      <button class="btn secondary" id="shareButton" type="button">Share Invitation</button>
+    </div>
+    <p class="footer">We look forward to celebrating with you</p>
+  </main>
+  <script>
+    // EDIT THESE DETAILS before publishing:
+    const invitation = {
+      houseName: "RAHMA",
+      family: "Your Family Name",
+      date: "Add event date",
+      time: "Add event time",
+      address: "Add your complete house address here",
+      mapsUrl: "PASTE_YOUR_GOOGLE_MAPS_SHARE_LINK_HERE"
+    };
+
+    document.getElementById("houseName").textContent = invitation.houseName;
+    document.getElementById("familyName").textContent = invitation.family;
+    document.getElementById("eventDate").textContent = invitation.date;
+    document.getElementById("eventTime").textContent = invitation.time;
+    document.getElementById("eventAddress").textContent = invitation.address;
+
+    const mapButton = document.getElementById("mapButton");
+    if (invitation.mapsUrl.startsWith("https://")) {
+      mapButton.href = invitation.mapsUrl;
+    } else {
+      mapButton.href = "https://www.google.com/maps/search/?api=1&query=" +
+        encodeURIComponent(invitation.address);
+    }
+
+    document.getElementById("shareButton").addEventListener("click", async () => {
+      const shareData = {
+        title: "Housewarming Invitation",
+        text: `You're invited! ${invitation.family}'s housewarming celebration on ${invitation.date} at ${invitation.time}. Venue: ${invitation.address}`,
+        url: window.location.href
+      };
+      try {
+        if (navigator.share) await navigator.share(shareData);
+        else {
+          await navigator.clipboard.writeText(`${shareData.text}\n${shareData.url}`);
+          alert("Invitation details and link copied. You can paste them into WhatsApp.");
+        }
+      } catch (e) {
+        if (e.name !== "AbortError") alert("Please copy the website link from your browser and share it.");
+      }
+    });
+  </script>
+</body>
+</html>
